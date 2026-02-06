@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tailwind Calculator</title>
+  <!-- ✅ Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 flex justify-center items-center min-h-screen">
+  <div class="w-80 bg-white border-2 border-gray-300 rounded-lg shadow-lg p-4">
+    <form class="grid gap-3">
+      <!-- Input -->
+      <div>
+        <input type="text" class="w-full text-right text-xl border border-gray-400 rounded-md px-2 py-2 outline-none" readonly>
+      </div>
+
+      <!-- Row 1 -->
+      <div class="flex gap-2">
+        <button type="button" onclick="addvalue('%')" class="flex-1 py-3 text-lg bg-gray-200 rounded-md hover:bg-gray-300">%</button>
+        <button type="button" onclick="clearv()" class="flex-1 py-3 text-lg bg-gray-200 rounded-md hover:bg-gray-300">C</button>
+        <button type="button" onclick="deleteCharecter()" class="flex-1 py-3 text-lg bg-gray-200 rounded-md hover:bg-gray-300">DEL</button>
+        <button type="button" onclick="addvalue('/')" class="flex-1 py-3 text-lg bg-gray-200 rounded-md hover:bg-gray-300">/</button>
+      </div>
+
+      <!-- Row 2 -->
+      <div class="flex gap-2">
+        <button type="button" onclick="addvalue('1')" class="flex-1 py-3 text-lg bg-gray-200 rounded-md hover:bg-gray-300">1</button>
+        <button type="button" onclick="addvalue('2')" class="flex-1 py-3 text-lg bg-gray-200 rounded-md hover:bg-gray-300">2</button>
+        <button type="button" onclick="addvalue('3')" class="flex-1 py-3 text-lg bg-gray-200 rounded-md hover:bg-gray-300">3</button>
+        <button type="button" onclick="addvalue('+')" class="flex-1 py-3 text-lg bg-gray-200 rounded-md hover:bg-gray-300">+</button>
+      </div>
+
+      <!-- Row 3 -->
+      <div class="flex gap-2">
+        <button type="button" onclick="addvalue('4')" class="flex-1 py-3 text-lg bg-gray-200 rounded-md hover:bg-gray-300">4</button>
+        <button type="button" onclick="addvalue('5')" class="flex-1 py-3 text-lg bg-gray-200 rounded-md hover:bg-gray-300">5</button>
+        <button type="button" onclick="addvalue('6')" class="flex-1 py-3 text-lg bg-gray-200 rounded-md hover:bg-gray-300">6</button>
+        <button type="button" onclick="addvalue('-')" class="flex-1 py-3 text-lg bg-gray-200 rounded-md hover:bg-gray-300">-</button>
+      </div>
+
+      <!-- Row 4 -->
+      <div class="flex gap-2">
+        <button type="button" onclick="addvalue('7')" class="flex-1 py-3 text-lg bg-gray-200 rounded-md hover:bg-gray-300">7</button>
+        <button type="button" onclick="addvalue('8')" class="flex-1 py-3 text-lg bg-gray-200 rounded-md hover:bg-gray-300">8</button>
+        <button type="button" onclick="addvalue('9')" class="flex-1 py-3 text-lg bg-gray-200 rounded-md hover:bg-gray-300">9</button>
+        <button type="button" onclick="addvalue('')" class="flex-1 py-3 text-lg bg-gray-200 rounded-md hover:bg-gray-300"></button>
+      </div>
+
+      <!-- Row 5 -->
+      <div class="flex gap-2">
+        <button type="button" onclick="addvalue('00')" class="flex-1 py-3 text-lg bg-gray-200 rounded-md hover:bg-gray-300">00</button>
+        <button type="button" onclick="addvalue('0')" class="flex-1 py-3 text-lg bg-gray-200 rounded-md hover:bg-gray-300">0</button>
+        <button type="button" onclick="addvalue('.')" class="flex-1 py-3 text-lg bg-gray-200 rounded-md hover:bg-gray-300">.</button>
+        <button type="button" onclick="evalutev()" class="flex-1 py-3 text-lg bg-blue-900 text-white rounded-md hover:bg-blue-700">=</button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    let input = document.querySelector("input")
+
+    function addvalue(ele) {
+      input.value += ele
+    }
+    function clearv() {
+      input.value = ""
+    }
+    function deleteCharecter() {
+      input.value = input.value.slice(0, -1)
+    }
+    function evalutev() {
+      try {
+        input.value = eval(input.value)
+      } catch {
+        input.value = "Error"
+      }
+    }
+  </script>
+</body>
+
+</html>
